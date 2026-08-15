@@ -1,4 +1,4 @@
-# 🚀 Production-Grade DevSecOps CI/CD Pipeline on AWS Free Tier
+#  Production-Grade DevSecOps CI/CD Pipeline on AWS Server
 
 [![CI & DevSecOps Pipeline](https://github.com/USERNAME/devops-cloud-api/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/devops-cloud-api/actions/workflows/ci.yml)
 [![Docker Image](https://img.shields.io/badge/Docker-Ready-blue.svg?logo=docker)](https://hub.docker.com/)
@@ -6,11 +6,11 @@
 [![Security: Trivy & Gitleaks](https://img.shields.io/badge/Security-Trivy%20%7C%20Gitleaks-brightgreen.svg?logo=security)](https://aquasecurity.github.io/trivy/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-An end-to-end, automated **DevSecOps CI/CD pipeline** deploying a containerized microservice to **AWS EC2 (Free Tier)**. Features automated testing, SAST & secret scanning, Trivy container vulnerability analysis, multi-stage Docker builds, and zero-downtime SSH-based continuous deployment.
+An end-to-end, automated **DevSecOps CI/CD pipeline** deploying a containerized microservice to **AWS EC2**. Features automated testing, SAST & secret scanning, Trivy container vulnerability analysis, multi-stage Docker builds, and zero-downtime SSH-based continuous deployment.
 
 ---
 
-## 🏗️ Architecture & Pipeline Overview
+ Architecture & Pipeline Overview
 
 ```mermaid
 flowchart TD
@@ -76,38 +76,34 @@ flowchart TD
 
 ---
 
-## ⚡ Quick Start: Running Locally
+ Quick Start: Running Locally
 
-### 1. Run with Node.js
-```bash
-# Install dependencies
+ 1. Run with Node.js
+
+
 npm install
-
-# Run automated tests and view coverage
 npm test
-
-# Start in development mode
 npm run dev
-```
 
-### 2. Run with Docker Compose
-```bash
-# Build and launch container in background
+
+ 2. Run with Docker Compose
+
+Build 
 docker compose up -d --build
 
-# Verify container health
+
 curl http://localhost:5000/api/v1/health
 
-# View Prometheus metrics
+ View metrics
 curl http://localhost:5000/metrics
 
-# Teardown
+
 docker compose down
-```
+
 
 ---
 
-## ☁️ Step-by-Step AWS Free Tier Deployment Guide
+ Step-by-Step AWS Free Tier Deployment 
 
 ### Step 1: Launch an AWS EC2 Free Tier Instance
 1. Log in to the [AWS Management Console](https://aws.amazon.com/console/).
@@ -122,7 +118,7 @@ docker compose down
      - Allow `HTTPS` (Port 443) from `0.0.0.0/0`
 3. Click **Launch Instance**.
 
-### Step 2: Initialize Docker on EC2
+ Step 2: Initialize Docker on EC2
 Connect to your EC2 instance via SSH:
 ```bash
 ssh -i devops-key.pem ubuntu@<YOUR_EC2_PUBLIC_IP>
@@ -132,7 +128,7 @@ Run the automated setup script:
 curl -fsSL https://raw.githubusercontent.com/USERNAME/devops-cloud-api/main/scripts/setup_ec2.sh | bash
 ```
 
-### Step 3: Configure GitHub Secrets
+ Step 3: Configure GitHub Secrets
 In your GitHub repository, go to **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
 
 | Secret Name | Description | Value |
@@ -145,10 +141,4 @@ In your GitHub repository, go to **Settings** → **Secrets and variables** → 
 
 ---
 
-## 📄 Resume Bullet Points (Copy & Customize for Your CV)
 
-- **DevSecOps Automated CI/CD Pipeline (AWS, Docker, GitHub Actions, Trivy)**
-  - *Architected a zero-touch CI/CD pipeline using GitHub Actions, automating unit testing, static code analysis, and continuous deployment to AWS EC2.*
-  - *Engineered a multi-stage, non-root Docker container image reducing image footprint to under 100MB and minimizing runtime attack surface.*
-  - *Implemented DevSecOps practices by integrating Aqua Trivy and Gitleaks security scans to block critical CVEs and credential exposures before registry publishing.*
-  - *Configured live Prometheus health monitoring endpoints and container lifecycle hooks ensuring high availability and zero-downtime updates.*
