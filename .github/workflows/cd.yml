@@ -1,0 +1,56 @@
+name: CD Pipeline - Deploy to AWS EC2
+
+on:
+  workflow_run:
+    workflows: ["CI & DevSecOps Pipeline"]
+    types:
+      - completed
+    branches: [ main ]
+
+jobs:
+  deploy:
+    name: Deploy to AWS EC2 Free Tier
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Deploy Container to AWS EC2 via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            echo "🚀 Deploying latest release to EC2..."
+            
+            # Navigate to application directory
+            mkdir -p ~/app && cd ~/app
+
+            # Login to Docker Hub on EC2
+            echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+            # Pull latest production image
+            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/devops-cloud-api:latest
+
+            # Stop and remove old running container if present
+            docker stop devops-cloud-api || true
+            docker rm devops-cloud-api || true
+
+            # Run new container version with restart policy and port binding
+            docker run -d \
+              --name devops-cloud-api \
+              --restart unless-stopped \
+              -p 80:5000 \
+              -e NODE_ENV=production \
+              -e PORT=5000 \
+              ${{ secrets.DOCKERHUB_USERNAME }}/devops-cloud-api:latest
+
+            # Clean up old unused images to save disk space on t2.micro (8GB EBS)
+            docker image prune -af --filter "until=24h"
+
+            echo "✅ Deployment successful! Healthcheck verify:"
+            sleep 5
+            curl -s http://localhost:80/api/v1/health || exit 1
