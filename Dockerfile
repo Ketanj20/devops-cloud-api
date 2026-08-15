@@ -1,6 +1,5 @@
 
 FROM node:20-alpine AS dependencies
-
 WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm ci --only=production && npm cache clean --force
